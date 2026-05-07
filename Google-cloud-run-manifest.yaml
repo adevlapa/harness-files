@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: my-serverless-app
   # Replace with your project region
-  namespace: 'customer-success-244100' 
+  namespace: 142295963338 
   labels:
     cloud.googleapis.com/location: us-central1
 spec:
