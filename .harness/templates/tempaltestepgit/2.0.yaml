@@ -1,0 +1,19 @@
+template:
+  name: tempaltestepgit
+  identifier: tempaltestepgit
+  type: Step
+  tags: {}
+  spec:
+    timeout: 10m
+    type: ShellScript
+    spec:
+      shell: Bash
+      executionTarget: {}
+      delegateSelectors: []
+      source:
+        type: Inline
+        spec:
+          script: echo "success 2"
+      environmentVariables: []
+      outputVariables: []
+  versionLabel: "2.0"
