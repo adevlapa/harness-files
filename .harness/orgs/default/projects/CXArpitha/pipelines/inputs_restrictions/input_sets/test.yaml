@@ -1,0 +1,19 @@
+inputSet:
+  name: test
+  identifier: test
+  orgIdentifier: default
+  projectIdentifier: CXArpitha
+  pipeline:
+    identifier: inputs_restrictions
+    stages:
+      - stage:
+          identifier: deploy
+          type: Deployment
+          variables:
+            - name: var1
+              type: String
+              value: test
+    variables:
+      - name: var2
+        type: String
+        value: test
