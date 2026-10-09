@@ -1,0 +1,44 @@
+template:
+  name: remote_pipeline_tpl
+  identifier: remote_pipeline_tpl
+  versionLabel: v1
+  type: Pipeline
+  projectIdentifier: CXArpitha
+  orgIdentifier: default
+  tags: {}
+  spec:
+    stages:
+      - stage:
+          name: Producer
+          identifier: Producer
+          type: Custom
+          spec:
+            execution:
+              steps:
+                - step:
+                    type: ShellScript
+                    name: Export
+                    identifier: Export
+                    spec:
+                      shell: Bash
+                      onDelegate: true
+                      source:
+                        type: Inline
+                        spec:
+                          script: export INFO_JSON='{"branch":"main"}'
+                      outputVariables:
+                        - name: INFO_JSON
+                          type: String
+                          value: INFO_JSON
+      - stage:
+          name: Consumer
+          identifier: Consumer
+          template:
+            templateRef: remote_stage_tpl
+            versionLabel: v1
+            templateInputs:
+              type: Custom
+              variables:
+                - name: target
+                  type: String
+                  value: <+input>
