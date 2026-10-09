@@ -1,0 +1,31 @@
+template:
+  name: remote_stage_tpl
+  identifier: remote_stage_tpl
+  versionLabel: v1
+  type: Stage
+  projectIdentifier: CXArpitha
+  orgIdentifier: default
+  tags: {}
+  spec:
+    type: Custom
+    spec:
+      execution:
+        steps:
+          - step:
+              type: ShellScript
+              name: Show
+              identifier: Show
+              spec:
+                shell: Bash
+                onDelegate: true
+                source:
+                  type: Inline
+                  spec:
+                    script: |
+                      cat <<'EOF'
+                      VALUE=<+stage.variables.target>
+                      EOF
+    variables:
+      - name: target
+        type: String
+        value: <+input>
